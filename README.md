@@ -1,61 +1,62 @@
 # epo-morfemo-dividilo
 
-世界语（Esperanto）语素切分器：把文本中的世界语单词切分为词根、前缀、后缀和语法词尾，并按可信度输出多个候选解。
+Morfemodividilo por Esperanto: dividas vortojn en Esperantaj tekstoj en radikojn, prefiksojn, sufiksojn kaj gramatikajn finaĵojn, kaj eligas plurajn kandidatojn laŭ fidindeco.
 
-## 用法
+## Uzado
 
 ```bash
 python3 radiko.py -i input.txt -o output.txt [-n 8] [-v ./vortaro]
 ```
 
-- `-i` / `-o`：输入、输出文件
-- `-n`：每个词最多输出多少个候选解（默认 8）
-- `-v`：词表目录（默认 `./vortaro`）
+- `-i` / `-o`: eniga / eliga dosiero
+- `-n`: maksimuma nombro da kandidatoj por ĉiu vorto (defaŭlte 8)
+- `-v`: dosierujo de vortaroj (defaŭlte `./vortaro`)
 
-## 输出格式
+## Eliga formato
 
-`词[[解1|解2|...]]`
+`vorto[[solvo1|solvo2|...]]`
 
-- 语素之间用 `+` 分隔，候选解之间用 `|` 分隔，最优解在最前
-- 单解同样写作列表
-- 无法切分时输出 `kontroloto`
+- Morfemoj estas apartigitaj per `+`, kandidatoj per `|`, la plej bona solvo unue
+- Unuopa solvo ankaŭ estas skribata kiel listo
+- Neanalizebla vorto estas skribata kiel `kontroloto`
 
-| 情况 | 输出 |
+| Kazo | Eligo |
 |---|---|
-| 单一解 | `domo[[dom+o]]` |
-| 词汇化词优先 | `horloĝo[[horloĝ+o|hor+loĝ+o]]` |
-| 真同形异义 | `heroino[[heroin+o|hero+in+o]]` |
-| 切分失败 | `kŝŝŝ[[kontroloto]]` |
-| x-system 原拼写保留 | `Vendigxis[[Vend+igx+is|Ven+di+gxis]]` |
-| 省略冠词 | `l'[[l']]` |
+| unu solvo | `domo[[dom+o]]` |
+| leksikigita formo unue | `horloĝo[[horloĝ+o|hor+loĝ+o]]` |
+| vera homonimio | `heroino[[heroin+o|hero+in+o]]` |
+| divido malsukcesa | `kŝŝŝ[[kontroloto]]` |
+| originala x-system literumo konservita | `Vendigxis[[Vend+igx+is|Ven+di+gxis]]` |
+| apostrofita artikolo | `l'[[l']]` |
 
-## 特性
+## Trajtoj
 
-- 词表来自 PIV 词根，另有独立的补充词根表
-- 支持带变音符号写法和 x-system 写法（`cx/gx/hx/jx/sx/ux`）
-- 语法词尾状态机：处理 `-o/-a/-e/-i/-u/-j/-n` 及复合词连接元音
-- 专名/人名/地名词干仅作后备，不影响常规切分
-- 支持省略冠词 `l'` / `l’`
-- 带缓存和复杂度保护，适合批量处理长文本
+- Vortaro bazita sur radikoj el PIV, kun aparta dosiero por aldonaj radikoj
+- Subtenas skribon kun supersignoj kaj x-system (`cx/gx/hx/jx/sx/ux`)
+- Stata maŝino por gramatikaj finaĵoj: traktas `-o/-a/-e/-i/-u/-j/-n` kaj kunmetan ligovokalon
+- Radikoj de propraj nomoj (personaj kaj lokaj) estas nur rezervaj kaj ne influas normalan dividon
+- Subtenas apostrofitan artikolon `l'` / `l’`
+- Kun kaŝmemoro kaj protekto kontraŭ komplekseco, taŭga por prilabori grandajn tekstojn
 
-## 词表
+## Vortaro
 
-| 文件 | 内容 |
+| Dosiero | Enhavo |
 |---|---|
-| `vortaro/radiko.txt` | PIV 主词根表 |
-| `vortaro/aldonaj-radikoj.txt` | 补充词根/词汇化词干 |
-| `vortaro/propraj-nomoj.txt` | 专名词干后备表 |
-| `vortaro/prefikso.txt` / `sufikso.txt` | 前缀、后缀 |
-| `vortaro/tabelvorto.txt` / `vorteto.txt` | 表词、小词 |
-| `vortaro/fundamenta-radiko.txt` | PIV 基本词根标注 |
-| `vortaro/vokalo-fina-radiko/`、`kvazaux-*` | 约束/标注表 |
+| `vortaro/radiko.txt` | ĉefa radikaro el PIV |
+| `vortaro/aldonaj-radikoj.txt` | aldonaj radikoj / leksikigitaj kunmetaĵoj |
+| `vortaro/propraj-nomoj.txt` | rezerva tabelo de radikoj de propraj nomoj |
+| `vortaro/prefikso.txt` / `sufikso.txt` | prefiksoj, sufiksoj |
+| `vortaro/tabelvorto.txt` / `vorteto.txt` | tabelvortoj, vortetoj |
+| `vortaro/fundamenta-radiko.txt` | markoj de fundamentaj radikoj el PIV |
+| `vortaro/vokalo-fina-radiko/`, `kvazaux-*` | limigaj / markaj tabeloj |
 
-## 测试与文档
+## Testado
 
 ```bash
 python3 tests/test_radiko.py
 ```
 
-## 许可
+## Permesilo
 
-AGPL-3.0；外部词表来源与许可见对应文件头。
+AGPL-3.0; fontoj kaj permesiloj de eksteraj vortaroj estas notitaj en la kapoj de la koncernaj dosieroj.
+```
