@@ -201,6 +201,7 @@ berkeli
 bertoleti
 besti
 bi
+bibli
 bibliomani
 bigami
 bignoni
@@ -312,6 +313,7 @@ dimensi
 dinasti
 dinoteri
 dioptri
+diplomati
 diplopi
 dipsomani
 direkci
@@ -1551,6 +1553,7 @@ zori
 ĥaradri
 ĥeloni
 ĥemi
+ĥirurgi
 ĵaluzi
 ĵurasi
 ĵuri
