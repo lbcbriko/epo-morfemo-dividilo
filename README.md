@@ -59,4 +59,3 @@ python3 tests/test_radiko.py
 ## Permesilo
 
 AGPL-3.0; fontoj kaj permesiloj de eksteraj vortaroj estas notitaj en la kapoj de la koncernaj dosieroj.
-```
