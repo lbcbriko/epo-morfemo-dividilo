@@ -1,0 +1,23 @@
+# 补充词根/词汇化复合词干（经 Esperanto Hunspell 词典核对；GPL-2.0-or-later）
+bibli
+diplomati
+diversaspec
+duaflank
+faraon
+flaveblank
+ĝustatemp
+ĥirurgi
+kelkatemp
+longatemp
+mahomet
+mallumeblu
+miaflank
+nigrablu
+nigrahar
+postesign
+profundapens
+siaflank
+siatemp
+triafoj
+unuafoj
+unuarang
