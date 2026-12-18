@@ -56,8 +56,6 @@ python3 radiko.py -i input.txt -o output.txt [-n 8] [-v ./vortaro]
 python3 tests/test_radiko.py
 ```
 
-设计与路线图见 [PLANO.md](PLANO.md)。
-
 ## 许可
 
 AGPL-3.0；外部词表来源与许可见对应文件头。
